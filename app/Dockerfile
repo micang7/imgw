@@ -13,7 +13,8 @@ RUN R -e "install.packages(c( \
     'RPostgres', \
     'pool', \
     'leaflet', \
-    'dplyr' \
+    'dplyr', \
+    'plotly' \
 ))"
 
 RUN rm -rf /srv/shiny-server/*

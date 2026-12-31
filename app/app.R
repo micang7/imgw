@@ -4,6 +4,7 @@ library(RPostgres)
 library(pool)
 library(leaflet)
 library(dplyr)
+library(plotly)
 
 pool <- dbPool(
   RPostgres::Postgres(),

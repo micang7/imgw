@@ -11,7 +11,9 @@ RUN R -e "install.packages(c( \
     'shiny', \
     'DBI', \
     'RPostgres', \
-    'pool' \
+    'pool', \
+    'leaflet', \
+    'dplyr' \
 ))"
 
 RUN rm -rf /srv/shiny-server/*

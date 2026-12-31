@@ -2,6 +2,8 @@ library(shiny)
 library(DBI)
 library(RPostgres)
 library(pool)
+library(leaflet)
+library(dplyr)
 
 pool <- dbPool(
   RPostgres::Postgres(),

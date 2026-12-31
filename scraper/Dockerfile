@@ -1,14 +1,26 @@
-FROM rocker/tidyverse:4.4.2
+FROM rocker/r-ver:latest
+
+ENV TZ=Europe/Warsaw
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
+    libcurl4-openssl-dev \
+    libssl-dev \
+    ca-certificates \
+    tzdata \
+  && rm -rf /var/lib/apt/lists/*
 
-RUN R -e "install.packages(c('DBI', 'RPostgres', 'jsonlite'))"
+RUN R -e "install.packages(c( \
+    'jsonlite', \
+    'dplyr', \
+    'lubridate', \
+    'DBI', \
+    'RPostgres', \
+    'logger' \
+))"
 
 WORKDIR /work
 
-COPY .Renviron /work/.Renviron
 COPY scraper.R /work/scraper.R
 
 CMD ["Rscript", "scraper.R"]

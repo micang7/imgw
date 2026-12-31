@@ -1,10 +1,9 @@
 library(jsonlite)
-library(tidyverse)
+library(dplyr)
+library(lubridate)
 library(DBI)
 library(RPostgres)
 library(logger)
-
-interval <- as.integer(Sys.getenv("SCRAPE_INTERVAL_SEC"))
 
 format_chr <- function(x) {
   ifelse(is.na(x), "NULL", paste0("'", gsub("'", "''", x), "'"))
@@ -132,18 +131,10 @@ run_cycle <- function() {
     )
 
     inserted <- dbExecute(con, sql_insert)
-    log_info("New {nrow(inserted)} measurement data records added ({nrow(data)} processed).")
+    log_info("New {nrow(inserted)} measurement data records added ({nrow(dane)} processed).")
   }
 }
 
-log_info("IMGW API hydro data scraper started (interval: {interval}s)...")
+log_info("IMGW API hydro data scraper started...")
 
-repeat {
-  tryCatch(
-    run_cycle(),
-    error = function(e) {
-      log_error(conditionMessage(e))
-    }
-  )
-  Sys.sleep(interval)
-}
+run_cycle()
